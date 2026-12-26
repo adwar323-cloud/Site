@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Полезные инструменты: калькулятор кредита, скидок и наценок, ИМТ, возраста, топлива и обратный отсчёт до праздника — бесплатно, без регистраций, в браузере.">
+<meta name="theme-color" content="#10182B">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' rx='5' fill='%23E8442E'/%3E%3Crect x='6.5' y='5' width='11' height='14' rx='1.6' fill='%23fff'/%3E%3Crect x='8.6' y='7.2' width='6.8' height='2' rx='1' fill='%2310182B'/%3E%3Crect x='8.6' y='11' width='2.4' height='5' rx='0.8' fill='%2310182B'/%3E%3Crect x='11.6' y='11' width='2.4' height='5' rx='0.8' fill='%2310182B'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Считайка">
+<meta property="og:title" content="Считайка — полезные инструменты в браузере">
+<meta property="og:description" content="Калькулятор кредита, скидок и наценок, ИМТ, возраста, топлива и обратный отсчёт до праздника — бесплатно, без регистраций, прямо в браузере.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Считайка">
+<meta name="twitter:description" content="Полезные инструменты в браузере: кредит, скидки, ИМТ, возраст, топливо, отсчёт до праздника.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Считайка","inLanguage":"ru-RU","description":"Бесплатные инструменты для быстрых расчётов в браузере: кредит, скидки и наценки, ИМТ, возраст, топливо, обратный отсчёт до праздника.","applicationCategory":"UtilitiesApplication","isAccessibleForFree":true,"browserRequirements":"Requires JavaScript"}</script>
+<title>Считайка — полезные инструменты в браузере</title>
+<style>
+  :root{
+    --bg:#F6F2EA;
+    --surface:#FFFFFF;
+    --ink:#10182B;
+    --ink-soft:#2B3550;
+    --muted:#667085;
+    --accent:#E8442E;
+    --accent-dark:#C33422;
+    --teal:#0C7B62;
+    --amber:#F59E0B;
+    --blue:#2F6FED;
+    --line:rgba(16,24,43,.14);
+    --radius:14px;
+    --shadow:6px 6px 0 var(--ink);
+    --shadow-sm:4px 4px 0 var(--ink);
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;
+    --sans:"Inter","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+  .container{max-width:1140px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.9);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.22rem;letter-spacing:-.02em}
+  .brand-mark{display:grid;place-items:center;width:38px;height:38px;background:var(--accent);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink)}
+  .brand-mark svg{width:22px;height:22px;color:#fff}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+  .nav-links a{display:block;text-decoration:none;font-weight:600;font-size:.9rem;padding:8px 12px;border-radius:8px;color:var(--ink-soft)}
+  .nav-links a:hover{background:#fff;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+  .nav-cta{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.9rem;color:#fff;background:var(--ink);padding:10px 16px;border-radius:10px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease}
+  .nav-cta:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+  .nav-cta:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  @media (max-width:760px){.nav-links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:2px solid var(--ink);background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(232,68,46,.10), transparent 60%),
+    radial-gradient(900px 420px at -10% 110%, rgba(12,123,98,.12), transparent 55%),
+    var(--bg)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(16,24,43,.13) 1.2px, transparent 1.2px);background-size:22px 22px;mask-image:linear-gradient(180deg,black,transparent 75%);pointer-events:none}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:64px 0 72px}
+  @media (max-width:920px){.hero-inner{grid-template-columns:1fr;padding:44px 0 56px}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;box-shadow:3px 3px 0 var(--ink);margin:0 0 18px}
+  .eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .hero h1{font-size:clamp(2.1rem,5.4vw,3.5rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0 0 18px}
+  .hero h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+  .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.28em;background:var(--teal);opacity:.28;z-index:-1}
+  .hero p.lede{font-size:1.12rem;color:var(--ink-soft);max-width:52ch;margin:0 0 26px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:1rem;padding:13px 22px;border-radius:12px;border:2px solid var(--ink);transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+  .btn:active{transform:translate(2px,2px)!important;box-shadow:1px 1px 0 var(--ink)!important}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+  .btn-ghost{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+  .btn-ghost:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0;padding:0;list-style:none;font-size:.85rem;color:var(--muted)}
+  .hero-stats li{display:flex;align-items:center;gap:8px;font-weight:600}
+  .hero-stats .kpi{font-family:var(--mono);font-weight:700;color:var(--ink)}
+  .hero-stats svg{width:15px;height:15px;color:var(--teal)}
+
+  /* hero mini widget */
+  .hero-card{background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .hero-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-bottom:2px solid var(--ink);background:var(--ink);color:#fff}
+  .hero-card-head .dot{width:10px;height:10px;border-radius:50%;background:#39D98A;box-shadow:0 0 0 3px rgba(57,217,138,.25)}
+  .hero-card-head span.lbl{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#C9D2E6}
+  .hero-card-body{padding:22px}
+  .hc-field{display:block;margin-bottom:14px}
+  .hc-field span{display:flex;justify-content:space-between;align-items:baseline;font-size:.82rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+  .hc-field span b{color:var(--ink);font-family:var(--mono);font-size:1rem;letter-spacing:0;text-transform:none}
+  .hc-field input{width:100%;padding:11px 13px;border:2px solid var(--ink);border-radius:10px;font-size:1.05rem;font-weight:700;background:var(--bg);text-align:right;font-family:var(--mono)}
+  .hc-field input[type=range]{padding:0;height:26px;accent-color:var(--accent);background:transparent;text-align:center;font-weight:400}
+  .hc-out{display:flex;align-items:baseline;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border-radius:12px;padding:14px 18px;margin-top:6px}
+  .hc-out .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:#A7B2CE}
+  .hc-out .val{font-family:var(--mono);font-size:1.7rem;font-weight:700;color:#7BE0BE}
+  .hero-card-foot{padding:11px 18px;font-size:.76rem;color:var(--muted);border-top:2px dashed var(--line);background:#FBFAF6;text-align:center}
+
+  /* ---------- utilities ---------- */
+  .skip-link{position:absolute;top:-120px;left:14px;z-index:200;background:var(--ink);color:#fff;font-weight:700;font-size:.9rem;padding:11px 18px;border-radius:10px;border:2px solid #fff;box-shadow:3px 3px 0 var(--accent);text-decoration:none;transition:top .2s ease}
+  .skip-link:focus{top:14px}
+  .note{margin:18px auto 0;font-size:.82rem;color:var(--muted);text-align:center;max-width:72ch}
+  .noscript-note{display:block;background:#FFF3E6;border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin:16px auto 0;color:var(--ink);font-weight:600;text-align:center}
+
+  /* ---------- monetization ---------- */
+  .ad-slot{max-width:1140px;margin:26px auto 0;padding:0 20px}
+  .ad-inner{display:flex;align-items:center;gap:14px;justify-content:space-between;background:#fff;border:2px dashed var(--muted);border-radius:12px;padding:14px 18px;min-height:74px}
+  .ad-tag{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--amber);border:1.5px solid var(--ink);padding:3px 10px;border-radius:6px;white-space:nowrap}
+  .ad-body{font-size:.85rem;color:var(--muted);text-align:center;flex:1}
+
+  .money-wrap{background:var(--ink);color:#F4F1E8;border-radius:26px;padding:36px;position:relative;overflow:hidden;border:2.5px solid var(--ink);box-shadow:var(--shadow)}
+  @media (max-width:760px){.money-wrap{padding:24px 18px}}
+  .money-wrap .kicker{color:#FF9A82}
+  .money-wrap h2{color:#fff;font-size:clamp(1.5rem,3.4vw,2.15rem);letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+  .money-wrap .lede{color:#C9D2E6;max-width:60ch;margin:0 0 22px;font-size:1rem;line-height:1.55}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 26px;padding:0;list-style:none;counter-reset:step}
+  @media (max-width:820px){.steps{grid-template-columns:1fr}}
+  .steps li{counter-increment:step;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.16);border-radius:14px;padding:18px}
+  .steps li::before{content:counter(step,decimal-leading-zero);font-family:var(--mono);font-size:.78rem;font-weight:700;color:#FFB199;letter-spacing:.1em;display:block;margin-bottom:6px}
+  .steps b{display:block;color:#fff;font-size:1rem;margin-bottom:4px}
+  .steps p{margin:0;font-size:.84rem;color:#C9D2E6}
+  .offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:820px){.offer-grid{grid-template-columns:1fr}}
+  .offer-card{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+  .offer-card .tag{font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);background:#E6F5F0;border:1.5px solid var(--teal);align-self:flex-start;padding:3px 9px;border-radius:6px}
+  .offer-card h3{margin:0;font-size:1.02rem;letter-spacing:-.01em}
+  .offer-card p{margin:0;font-size:.84rem;color:var(--muted);flex:1}
+  .offer-card .btn{margin-top:6px}
+
+  /* ---------- sections ---------- */
+  .section{padding:56px 0}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+  .section-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-.02em;line-height:1.15;margin:0;font-weight:800}
+  .section-head p{margin:6px 0 0;color:var(--muted);max-width:58ch;font-size:1rem}
+  .kicker{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+
+  /* tools grid */
+  .tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:900px){.tools-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.tools-grid{grid-template-columns:1fr}}
+  .tool-card{position:relative;display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--surface);border:2.5px solid var(--ink);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);transition:transform .14s ease,box-shadow .14s ease,background .14s ease;cursor:pointer}
+  .tool-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .tool-card:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .tool-card.active{background:var(--ink);color:#fff;box-shadow:var(--shadow)}
+  .tool-card.active .tc-tag{color:#C9D2E6}
+  .tool-card.active .tc-icon{background:var(--accent);color:#fff;border-color:#fff;box-shadow:2px 2px 0 #fff}
+  .tc-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#FBF4EC;border:2px solid var(--ink);color:var(--accent);box-shadow:3px 3px 0 var(--ink);flex:none}
+  .tc-icon svg{width:24px;height:24px}
+  .tc-name{font-size:1.12rem;font-weight:800;letter-spacing:-.01em;margin:0}
+  .tc-tag{font-size:.85rem;color:var(--muted);margin:0;flex:1}
+  .tc-cta{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:6px;margin-top:2px}
+  .tool-card.active .tc-cta{color:#FFB199}
+
+  /* tool panel */
+  .panel{background:var(--surface);border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--shadow);padding:26px;margin-top:24px;animation:panelIn .28s ease}
+  @keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .panel-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .panel-head h3{font-size:1.35rem;font-weight:800;letter-spacing:-.01em;margin:0}
+  .panel-head .tag{font-size:.85rem;color:var(--muted);margin:2px 0 0}
+  .panel-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media (max-width:700px){.panel-form{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .field input,.field select{width:100%;padding:12px 13px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);font-size:1.05rem;font-weight:600;transition:box-shadow .12s ease}
+  .field input:focus,.field select:focus{box-shadow:3px 3px 0 var(--teal);outline:none}
+  .field .unit{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+  .segmented{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+  .segmented button{flex:1;padding:11px 14px;background:#fff;border:0;font-weight:700;font-size:.92rem;color:var(--ink)}
+  .segmented button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .segmented button + button{border-left:2px solid var(--ink)}
+
+  .result{margin-top:22px;background:var(--ink);color:#fff;border-radius:16px;padding:20px 22px}
+  .result-main{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1.5px dashed rgba(255,255,255,.25);padding-bottom:14px;margin-bottom:14px}
+  .result-main .lbl{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#A7B2CE}
+  .result-main .val{font-family:var(--mono);font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:700;color:#7BE0BE;letter-spacing:-.02em;text-align:right}
+  .result-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px;margin:0}
+  .result-details dt{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:#A7B2CE;margin:0}
+  .result-details dd{margin:2px 0 0;font-family:var(--mono);font-weight:700;font-size:1.02rem}
+  .result-empty{padding:6px 2px}
+  .result-empty p{margin:0;color:#C9D2E6;font-size:.95rem}
+  .result-actions{display:flex;gap:10px;margin-top:18px}
+  .btn-sm{padding:9px 15px;font-size:.86rem;border-radius:10px}
+  .btn-light{background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--accent)}
+  .btn-outline{background:transparent;color:#fff;border-color:#fff;box-shadow:3px 3px 0 rgba(255,255,255,.35)}
+  .panel-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+  .countdown-big{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+  @media (max-width:640px){.countdown-big{grid-template-columns:repeat(2,1fr)}}
+  .cd-cell{background:var(--ink);color:#fff;border-radius:12px;padding:12px 10px;text-align:center}
+  .cd-cell b{display:block;font-family:var(--mono);font-size:1.65rem;font-weight:700;color:#FFB199;line-height:1.1}
+  .cd-cell span{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#C9D2E6}
+  .holiday-list{margin-top:14px;display:grid;gap:8px}
+  .holiday-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;background:var(--bg);border:2px solid var(--line);border-radius:10px;font-size:.92rem}
+  .holiday-row b{font-weight:700}
+  .holiday-row .days{font-family:var(--mono);font-weight:700;color:var(--teal)}
+
+  /* ---------- FAQ ---------- */
+  .faq{display:grid;gap:12px}
+  .faq-item{background:#fff;border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+  .faq-item button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:0;text-align:left;padding:18px 20px;font-size:1rem;font-weight:700;color:var(--ink)}
+  .faq-item button .chev{flex:none;transition:transform .2s ease;color:var(--accent)}
+  .faq-item button:hover{background:#FBFAF6}
+  .faq-item.open .chev{transform:rotate(45deg)}
+  .faq-body{max-height:0;overflow:hidden;transition:max-height .28s ease}
+  .faq-item.open .faq-body{max-height:240px}
+  .faq-body p{margin:0;padding:0 20px 18px;color:var(--muted);font-size:.94rem}
+
+  /* footer */
+  footer{background:var(--ink);color:#C9D2E6;border-top:2.5px solid var(--ink)}
+  .foot-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:34px 0 26px}
+  .foot-inner .brand{color:#fff}
+  .foot-inner .tagline{margin:10px 0 0;font-size:.86rem;max-width:38ch}
+  .foot-links{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+  .foot-links h4{margin:0 0 8px;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:#8D99B8}
+  .foot-links a{display:block;color:#C9D2E6;text-decoration:none;font-size:.9rem;padding:4px 0}
+  .foot-links a:hover{color:#fff;text-decoration:underline}
+  .foot-note{border-top:1.5px solid rgba(255,255,255,.14);padding:16px 0 22px;font-size:.78rem;color:#8D99B8;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.panel{animation:none}.eyebrow .pulse{animation:none}}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);background:var(--ink);color:#fff;border:2px solid #fff;border-radius:12px;padding:11px 20px;font-weight:700;font-size:.92rem;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:100}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#tools">Перейти к инструментам</a>
+<noscript><p class="noscript-note" role="alert">Включите JavaScript, чтобы пользоваться инструментами сайта.</p></noscript>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><line x1="8.5" y1="7" x2="15.5" y2="7"/><line x1="8.5" y1="11" x2="8.5" y2="18.5"/><line x1="12" y1="11" x2="12" y2="18.5"/><line x1="15.5" y1="11" x2="15.5" y2="18.5"/></svg>
+      </span>
+      Считайка
+    </a>
+    <nav aria-label="Основная навигация">
+      <ul class="nav-links">
+        <li><a href="#tools">Инструменты</a></li>
+        <li><a href="#money">Монетизация</a></li>
+        <li><a href="#faq">Вопросы</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#money">Как заработать
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow"><span class="pulse"></span> Бесплатно · в браузере · 0 регистраций</p>
+        <h1>Считай быстро.<br>Береги <em>время</em>.</h1>
+        <p class="lede">Бесплатные инструменты для личных и рабочих расчётов — от ипотеки до калькулятора скидок. Всё работает прямо в браузере: никаких регистраций, никаких данных на серверах.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tools">Выбрать инструмент
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#money">Как это приносит деньги</a>
+        </div>
+        <ul class="hero-stats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 7"/></svg><span class="kpi">6</span> инструментов</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 7"/></svg><span class="kpi">0</span> регистраций</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 7"/></svg><span class="kpi">~2</span> секунды на расчёт</li>
+        </ul>
+      </div>
+
+      <!-- live demo widget -->
+      <div class="hero-card" id="hero-card">
+        <div class="hero-card-head">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="lbl">Демо: скидка прямо сейчас</span>
+        </div>
+        <div class="hero-card-body">
+          <label class="hc-field"><span>Цена товара <b id="hcPriceOut">12 000 ₽</b></span>
+            <input type="number" id="hcPrice" min="0" step="100" value="12000" inputmode="numeric" aria-label="Цена товара в рублях">
+          </label>
+          <label class="hc-field"><span>Скидка <b id="hcPctOut">30%</b></span>
+            <input type="range" id="hcPct" min="0" max="90" value="30" step="1" aria-label="Процент скидки">
+          </label>
+          <div class="hc-out" aria-live="polite">
+            <span class="lbl">Вы платите</span>
+            <span class="val" id="hcOut">8 400 ₽</span>
+          </div>
+        </div>
+        <div class="hero-card-foot" id="heroDate">Сегодня: загрузка…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ad slot -->
+  <div class="ad-slot" aria-label="Рекламный блок">
+    <div class="ad-inner">
+      <span class="ad-tag">Реклама</span>
+      <p class="ad-body">Заглушка рекламного блока — здесь будет показываться реклама после подключения вашего аккаунта рекламной сети (РСЯ / AdSense).</p>
+    </div>
+  </div>
+
+  <!-- tools -->
+  <section class="section" id="tools">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">Инструменты</p>
+          <h2>Выберите расчёт — и считайте</h2>
+          <p>Каждый инструмент работает прямо в браузере: ничего не отправляется на сервер, данные не сохраняются.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid reveal" role="tablist" aria-label="Список инструментов"></div>
+
+      <div class="panel reveal" id="panel" role="tabpanel" aria-labelledby="panelTitle"></div>
+
+      <p class="note">Результаты — ориентировочные, исключительно для ознакомления. Перед важными решениями сверяйтесь с официальной документацией.</p>
+    </div>
+  </section>
+
+  <!-- monetization -->
+  <section class="section" id="money" style="padding-top:8px">
+    <div class="container">
+      <div class="money-wrap reveal">
+        <p class="kicker">Монетизация</p>
+        <h2>Как этот сайт сможет приносить деньги</h2>
+        <p class="lede">Сайт сам по себе ничего не зарабатывает — в нём уже есть структурные блоки для рекламы и партнёрских ссылок. Вот как честно это работает:</p>
+        <ol class="steps">
+          <li><b>Трафик</b><p>Инструменты с длинными запросами («ипотека калькулятор», «скидка калькулятор») приносят посетителей через поиск — без обязательной рекламы.</p></li>
+          <li><b>Реклама</b><p>В рекламных блоках (заглушки с надписью «Реклама») после подключения аккаунта рекламной сети (РСЯ / AdSense) показываются объявления — платят за клики и показы.</p></li>
+          <li><b>Партнёрские ссылки</b><p>В партнёрских карточках ниже можно прикрепить ссылки на реальные сервисы — вы получаете вознаграждение за каждый реально оформленный сервис.</p></li>
+        </ol>
+        <div class="offer-grid" aria-label="Примеры партнёрских предложений (демо)">
+          <div class="offer-card">
+            <span class="tag">Демо</span>
+            <h3>Карта с кэшбэком</h3>
+            <p>Пример: сервис карт, где вы получаете вознаграждение за каждое подключение карты с вашей ссылки.</p>
+            <button class="btn btn-primary btn-sm" data-demo-offer="Карта с кэшбэком" type="button">Узнать больше</button>
+          </div>
+          <div class="offer-card">
+            <span class="tag">Демо</span>
+            <h3>Финансовая услуга</h3>
+            <p>Пример: страховые и финансовые сервисы, которым можно оформить партнёрскую ссылку после регистрации.</p>
+            <button class="btn btn-primary btn-sm" data-demo-offer="Финансовая услуга" type="button">Узнать больше</button>
+          </div>
+          <div class="offer-card">
+            <span class="tag">Демо</span>
+            <h3>Подписка на сервис</h3>
+            <p>Пример: подписки на полезные сервисы и софт — наглядно видно, как партнёрка работает на реальном результате.</p>
+            <button class="btn btn-primary btn-sm" data-demo-offer="Подписка" type="button">Узнать больше</button>
+          </div>
+        </div>
+        <p class="lede" style="margin-top:20px;font-size:.82rem;color:#A7B2CE">Все карточки выше — заглушки-демо. Реальные условия, суммы и ссылки вы можете подключить после регистрации в партнёрских программах. Не полагайтесь на какие-либо цифры выплат, которых нет на вашей странице — реклама и партнёрства должны быть честными и понятными.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ad slot -->
+  <div class="ad-slot" aria-label="Рекламный блок">
+    <div class="ad-inner">
+      <span class="ad-tag">Реклама</span>
+      <p class="ad-body">Заглушка рекламного блока — сюда встанет второй баннер после подключения вашего аккаунта рекламной сети.</p>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="kicker">Вопросы</p>
+          <h2>Частые сомнения</h2>
+        </div>
+      </div>
+      <div class="faq reveal">
+        <div class="faq-item">
+          <button aria-expanded="false">Сайт бесплатный?<span class="chev">+</span></button>
+          <div class="faq-body"><p>Да. Все инструменты работают бесплатно прямо в браузере, без регистраций и подписок.</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">Что я ввожу — безопасно?<span class="chev">+</span></button>
+          <div class="faq-body"><p>Все расчёты выполняются локально в вашем браузере. Данные не отправляются никуда и не сохраняются.</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">Работает ли на мобильном?<span class="chev">+</span></button>
+          <div class="faq-body"><p>Да — сайт адаптивно собирается под экраны от 390px и выше: карточки, панель инструментов и тач-интерфейс.</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">Можно ли сохранить результат?<span class="chev">+</span></button>
+          <div class="faq-body"><p>Результат можно скопировать в буфер кнопкой «Скопировать результат» в панели. Сайт ничего не сохраняет — при перезагрузке все значения сбрасываются.</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">Зачем на сайте блоки рекламы, если ничего не подключено?<span class="chev">+</span></button>
+          <div class="faq-body"><p>Это честные заглушки. Они показывают, где будет стоять реклама после подключения вашего аккаунта рекламной сети (РСЯ / AdSense) или партнёрских ссылок. Самостоятельно ничего не отображают — туда будет ваше оборудование, не чужое.</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">Как сайт сможет приносить деньги?<span class="chev">+</span></button>
+          <div class="faq-body"><p>Оправданно: трафик → реклама → партнёрства. На старте всё это честные заглушки с демо-карточками — реальные условия, суммы выплат и ссылки появятся после регистрации в рекламных сетях и партнёрских программах. Не полагайтесь на какие-либо цифры выплат, которых нет на странице.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-inner">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><line x1="8.5" y1="7" x2="15.5" y2="7"/><line x1="8.5" y1="11" x2="8.5" y2="18.5"/><line x1="12" y1="11" x2="12" y2="18.5"/><line x1="15.5" y1="11" x2="15.5" y2="18.5"/></svg>
+          </span>
+          Считайка
+        </a>
+        <p class="tagline">Полезные инструменты для быстрых расчётов. Всё в браузере, всё бесплатно.</p>
+      </div>
+      <div class="foot-links">
+        <div>
+          <h4>Инструменты</h4>
+          <a href="#tools">Все инструменты</a>
+          <a href="#tools">Кредит</a>
+          <a href="#tools">Скидки и наценки</a>
+        </div>
+        <div>
+          <h4>Сайт</h4>
+          <a href="#money">Монетизация</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#top">Наверх</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-note">
+        <span>© 2026 Считайка</span>
+        <span>Расчёты ориентировочные, не являются финансовой консультацией</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+
+  /* ---------- helpers ---------- */
+  var rub = new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",maximumFractionDigits:0});
+  var rub0 = function(n){ return rub.format(Math.round(n)); };
+  var num = new Intl.NumberFormat("ru-RU",{maximumFractionDigits:1});
+  function fmtNum(n, frac){
+    if(!isFinite(n)) return "—";
+    return new Intl.NumberFormat("ru-RU",{maximumFractionDigits:(frac===undefined?2:frac)}).format(n);
+  }
+  function clamp(n, a, b){ return Math.min(b, Math.max(a, n)); }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2400);
+  }
+
+  function copyText(t){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast("Скопировано в буфер"); }, function(){ toast("Не удалось скопировать"); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); toast("Скопировано в буфер"); }catch(e){ toast("Не удалось скопировать"); }
+      ta.remove();
+    }
+  }
+
+  /* ---------- icons ---------- */
+  var ICONS = {
+    loan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6 9.5h.01M18 16h.01"/></svg>',
+    discount: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 4.5L4.5 19.5"/><circle cx="7.2" cy="7.2" r="2.7"/><circle cx="16.8" cy="16.8" r="2.7"/></svg>',
+    bmi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C7 16 3.5 12.9 3.5 9a4.4 4.4 0 0 1 8.5-2.1A4.4 4.4 0 0 1 20.5 9c0 3.9-3.5 7-8.5 11.5z"/></svg>',
+    age: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><path d="M8.5 14.5l2.5 2.5 4.5-4.5"/></svg>',
+    fuel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c0 0-6.5 6.4-6.5 11a6.5 6.5 0 0 0 13 0c0-4.6-6.5-11-6.5-11z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.4 2.6"/></svg>',
+    countdown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.8 2"/><path d="M9.5 2.5h5"/></svg>'
+  };
+
+  /* ---------- tools registry ---------- */
+  var countdownTimer = null;
+
+  var TOOLS = [
+    {
+      id:"loan",
+      name:"Кредит",
+      tagline:"Сколько вы платите каждый месяц и сколько переплатите",
+      cta:"Рассчитать кредит",
+      html: '<div class="panel-form">' +
+        '<div class="field"><label for="fSum">Сумма кредита</label><input id="fSum" type="number" min="0" step="10000" value="2000000" inputmode="numeric" aria-label="Сумма кредита в рублях"><span class="unit">₽</span></div>' +
+        '<div class="field"><label for="fRate">Ставка, % в год</label><input id="fRate" type="number" min="0" max="100" step="0.1" value="14" inputmode="decimal" aria-label="Ставка в процентах в год"></div>' +
+        '<div class="field full"><label for="fYears">Срок, лет</label><input id="fYears" type="number" min="1" max="35" step="1" value="20" inputmode="numeric" aria-label="Срок кредита в годах"></div>' +
+        '</div>',
+      bind: function(root, result){
+        var out = result.els;
+        function calc(){
+          var P = parseFloat(root.querySelector("#fSum").value);
+          var rate = parseFloat(root.querySelector("#fRate").value);
+          var years = parseFloat(root.querySelector("#fYears").value);
+          if(!isFinite(P) || P<=0 || !isFinite(rate) || rate<0 || !isFinite(years) || years<=0){
+            out.renderEmpty("Введите сумму, ставку и срок больше нуля"); return;
+          }
+          var r = rate/100/12;
+          var n = Math.round(years*12);
+          var M;
+          if(rate <= 0){ M = P/n; }
+          else { M = P * r / (1 - Math.pow(1+r, -n)); }
+          var total = M * n;
+          var overpay = total - P;
+          out.render({
+            label:"Ежемесячный платёж",
+            value: rub0(M),
+            details:[
+              ["Всего выплатите", rub0(total)],
+              ["Переплата по кредиту", rub0(overpay)],
+              ["Срок, месяцев", num.format(n)]
+            ],
+            copy:"Ежемесячный платёж: " + rub0(M)
+          });
+        }
+        root.querySelectorAll("input").forEach(function(el){
+          el.addEventListener("input", calc);
+          el.addEventListener("change", calc);
+        });
+        calc();
+      }
+    },
+    {
+      id:"discount",
+      name:"Скидка и наценка",
+      tagline:"Сколько сэкономите или какую наценку наложить",
+      cta:"Посчитать цену",
+      html: '<div class="panel-form">' +
+        '<div class="field full"><label>Режим</label><div class="segmented" role="group" aria-label="Режим расчёта">' +
+          '<button type="button" data-mode="save" aria-pressed="true">Скидка</button>' +
+          '<button type="button" data-mode="markup" aria-pressed="false">Наценка</button>' +
+        '</div></div>' +
+        '<div class="field"><label for="fPrice">Цена, ₽</label><input id="fPrice" type="number" min="0" step="10" value="1000" inputmode="numeric" aria-label="Цена в рублях"></div>' +
+        '<div class="field"><label for="fPct">Процент, %</label><input id="fPct" type="number" min="0" max="100" step="1" value="25" inputmode="decimal" aria-label="Процент"></div>' +
+        '</div>',
+      bind: function(root, result){
+        var mode = "save";
+        var out = result.els;
+        var seg = root.querySelectorAll(".segmented button");
+        function calc(){
+          var P = parseFloat(root.querySelector("#fPrice").value);
+          var pct = parseFloat(root.querySelector("#fPct").value);
+          if(!isFinite(P) || P<0 || !isFinite(pct) || pct<0 || pct>100){
+            out.renderEmpty("Введите цену и процент (0–100)"); return;
+          }
+          if(mode === "save"){
+            var sale = P * (1 - pct/100);
+            out.render({
+              label:"Цена со скидкой",
+              value: rub0(sale),
+              details:[["Экономия", rub0(P - sale)],["Скидка", fmtNum(pct,0)+"%"],["Изначально", rub0(P)]],
+              copy:"Цена со скидкой: " + rub0(sale)
+            });
+          } else {
+            var price = P * (1 + pct/100);
+            out.render({
+              label:"Цена с наценкой",
+              value: rub0(price),
+              details:[["Наценка", rub0(price - P)],["Процент", fmtNum(pct,0)+"%"],["Исходная цена", rub0(P)]],
+              copy:"Цена с наценкой: " + rub0(price)
+            });
+          }
+        }
+        seg.forEach(function(b){
+          b.addEventListener("click", function(){
+            mode = b.getAttribute("data-mode");
+            seg.forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+            calc();
+          });
+        });
+        root.querySelectorAll("input").forEach(function(el){
+          el.addEventListener("input", calc);
+          el.addEventListener("change", calc);
+        });
+        calc();
+      }
+    },
+    {
+      id:"bmi",
+      name:"ИМТ",
+      tagline:"Индекс массы тела — быстрый контроль веса",
+      cta:"Посчитать ИМТ",
+      html: '<div class="panel-form">' +
+        '<div class="field"><label for="fHeight">Рост, см</label><input id="fHeight" type="number" min="50" max="250" step="1" value="175" inputmode="numeric" aria-label="Рост в сантиметрах"></div>' +
+        '<div class="field"><label for="fWeight">Вес, кг</label><input id="fWeight" type="number" min="1" max="400" step="0.5" value="72" inputmode="decimal" aria-label="Вес в килограммах"></div>' +
+        '</div>',
+      bind: function(root, result){
+        var out = result.els;
+        function calc(){
+          var h = parseFloat(root.querySelector("#fHeight").value);
+          var w = parseFloat(root.querySelector("#fWeight").value);
+          if(!isFinite(h) || h<=0 || !isFinite(w) || w<=0){ out.renderEmpty("Введите рост и вес"); return; }
+          var bmi = w / Math.pow(h/100, 2);
+          var cat, color;
+          if(bmi < 18.5){ cat = "Дефицит массы"; color = "#7FB3E8"; }
+          else if(bmi < 25){ cat = "Норма"; color = "#7BE0BE"; }
+          else if(bmi < 30){ cat = "Избыток массы"; color = "#FFC24B"; }
+          else if(bmi < 35){ cat = "Ожирение I ст."; color = "#FF9A5C"; }
+          else { cat = "Ожирение II–III ст."; color = "#FF6B6B"; }
+          out.render({
+            label:"ИМТ",
+            value: fmtNum(bmi,1),
+            details:[["Категория", cat],["Рост", fmtNum(h,0)+" см"],["Вес", fmtNum(w,1)+" кг"]],
+            copy:"ИМТ: " + fmtNum(bmi,1)
+          });
+          root.querySelector("#resultValue").style.color = color;
+        }
+        root.querySelectorAll("input").forEach(function(el){
+          el.addEventListener("input", calc);
+          el.addEventListener("change", calc);
+        });
+        calc();
+      }
+    },
+    {
+      id:"age",
+      name:"Возраст",
+      tagline:"Точный возраст по дате рождения",
+      cta:"Найти возраст",
+      html: '<div class="panel-form">' +
+        '<div class="field full"><label for="fBirth">Дата рождения</label><input id="fBirth" type="date" max="2026-12-24" value="2000-06-15" aria-label="Дата рождения"></div>' +
+        '</div>',
+      bind: function(root, result){
+        var out = result.els;
+        function calc(){
+          var v = root.querySelector("#fBirth").value;
+          var birth = new Date(v + "T00:00:00");
+          if(isNaN(birth)){ out.renderEmpty("Укажите дату рождения"); return; }
+          var now = new Date();
+          if(birth > now){ out.renderEmpty("Дата рождения не может быть в будущем"); return; }
+          var y = now.getFullYear() - birth.getFullYear();
+          var m = now.getMonth() - birth.getMonth();
+          var d = now.getDate() - birth.getDate();
+          if(d < 0){ m--; var prev = new Date(now.getFullYear(), now.getMonth(), 0); d += prev.getDate(); }
+          if(m < 0){ y--; m += 12; }
+          out.render({
+            label:"Ваш возраст",
+            value: y + " лет",
+            details:[["Лет", num.format(y)],["Месяцев", num.format(m)],["Дней", num.format(d)]],
+            copy:"Возраст: " + y + " лет, " + m + " мес., " + d + " дн."
+          });
+        }
+        root.querySelector("#fBirth").addEventListener("input", calc);
+        root.querySelector("#fBirth").addEventListener("change", calc);
+        calc();
+      }
+    },
+    {
+      id:"fuel",
+      name:"Топливо",
+      tagline:"Сколько литров и сколько рублей стоит поездка",
+      cta:"Посчитать расход",
+      html: '<div class="panel-form">' +
+        '<div class="field"><label for="fDist">Дистанция, км</label><input id="fDist" type="number" min="0" step="5" value="450" inputmode="numeric" aria-label="Дистанция в километрах"></div>' +
+        '<div class="field"><label for="fCons">Расход, л на 100 км</label><input id="fCons" type="number" min="0" step="0.1" value="8.5" inputmode="decimal" aria-label="Расход топлива на 100 километров"></div>' +
+        '<div class="field"><label for="fPriceL">Цена за литр, ₽</label><input id="fPriceL" type="number" min="0" step="0.5" value="62" inputmode="decimal" aria-label="Цена топлива за литр"></div>' +
+        '<div class="field"><label for="fDays">Количество дней поездки</label><input id="fDays" type="number" min="1" step="1" value="5" inputmode="numeric" aria-label="Количество дней поездки"></div>' +
+        '</div>',
+      bind: function(root, result){
+        var out = result.els;
+        function calc(){
+          var dist = parseFloat(root.querySelector("#fDist").value);
+          var cons = parseFloat(root.querySelector("#fCons").value);
+          var price = parseFloat(root.querySelector("#fPriceL").value);
+          var days = parseFloat(root.querySelector("#fDays").value);
+          if(!isFinite(dist) || dist<0 || !isFinite(cons) || cons<0 || !isFinite(price) || price<0 || !isFinite(days) || days<1){
+            out.renderEmpty("Введите корректные значения (дистанция, расход, цена, дни ≥ 1)"); return;
+          }
+          var liters = dist * cons / 100;
+          var cost = liters * price;
+          out.render({
+            label:"Стоимость поездки",
+            value: rub0(cost),
+            details:[["Литров топлива", fmtNum(liters,1) + " л"],["На день", rub0(cost/days)],["На 100 км", rub0(cost / Math.max(dist,1) * 100)]],
+            copy:"Стоимость поездки: " + rub0(cost)
+          });
+        }
+        root.querySelectorAll("input").forEach(function(el){
+          el.addEventListener("input", calc);
+          el.addEventListener("change", calc);
+        });
+        calc();
+      }
+    },
+    {
+      id:"countdown",
+      name:"До праздника",
+      tagline:"Обратный отсчёт до ближайших праздников",
+      cta:"Смотреть отсчёт",
+      html: '<div class="panel-form" style="gap:6px"><div class="field full"><label>Ближайшие праздники</label><div class="unit" style="text-transform:none">Обновляется каждую секунду</div></div></div>',
+      bind: function(root, result){
+        var out = result.els;
+        var HOLIDAYS = [
+          { m:1, d:1, name:"Новый год" },
+          { m:2, d:23, name:"День защитника Отечества" },
+          { m:3, d:8, name:"8 Марта" },
+          { m:5, d:1, name:"Праздник Весны и Труда" },
+          { m:5, d:9, name:"Праздник Победы" },
+          { m:11, d:4, name:"День народного единства" }
+        ];
+        function nextHolidays(count){
+          var now = new Date();
+          var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+          var list = [];
+          for(var year = now.getFullYear() - 1; year <= now.getFullYear() + 1; year++){
+            for(var i = 0; i < HOLIDAYS.length; i++){
+              var h = HOLIDAYS[i];
+              var target = new Date(year, h.m-1, h.d, 0, 0, 0);
+              if(target >= todayStart){ list.push({ name: h.name, date: target }); }
+            }
+          }
+          list.sort(function(a,b){ return a.date - b.date; });
+          return list.slice(0, count);
+        }
+        function tick(){
+          var holy = nextHolidays(1)[0];
+          var now = new Date();
+          var todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+          var ms = holy.date - now;
+          if(ms < 0) ms = 0;
+          var days = Math.floor(ms / 86400000);
+          var hours = Math.floor(ms % 86400000 / 3600000);
+          var mins = Math.floor(ms % 3600000 / 60000);
+          var secs = Math.floor(ms % 60000 / 1000);
+          var soon = nextHolidays(3);
+          var listHTML = soon.map(function(h, i){
+            var diff = Math.max(0, Math.floor((h.date - now) / 86400000));
+            return '<div class="holiday-row"><b>' + h.name + '</b><span class="days">' + (i===0 ? "ближайший · через " + diff + " дн." : "через " + diff + " дн.") + '</span></div>';
+          }).join("");
+          out.renderCustom({
+            html: '<div class="result-main"><span class="lbl">До праздника: <b style="color:#FFB199">' + holy.name + '</b></span><span class="val" style="color:#FFB199">через ' + days + ' дн.</span></div>' +
+              '<div class="countdown-big" aria-label="Обратный отсчёт">' +
+              '<div class="cd-cell"><b>' + days + '</b><span>дней</span></div>' +
+              '<div class="cd-cell"><b>' + String(hours).padStart(2,"0") + '</b><span>часов</span></div>' +
+              '<div class="cd-cell"><b>' + String(mins).padStart(2,"0") + '</b><span>минут</span></div>' +
+              '<div class="cd-cell"><b>' + String(secs).padStart(2,"0") + '</b><span>секунд</span></div>' +
+              '</div>' +
+              '<div class="holiday-list">' + listHTML + '</div>'
+          });
+        }
+        countdownTimer = setInterval(tick, 1000);
+        tick();
+      }
+    }
+  ];
+
+  /* ---------- rendering ---------- */
+  var panel = $("#panel");
+  var grid = document.querySelector(".tools-grid");
+  var activeId = null;
+
+  function buildGrid(){
+    grid.innerHTML = TOOLS.map(function(t){
+      return '<button class="tool-card" role="tab" id="tab-' + t.id + '" aria-selected="false" aria-controls="panel" data-tool="' + t.id + '">' +
+        '<span class="tc-icon" aria-hidden="true">' + ICONS[t.id] + '</span>' +
+        '<span class="tc-name">' + t.name + '</span>' +
+        '<span class="tc-tag">' + t.tagline + '</span>' +
+        '<span class="tc-cta">' + t.cta + ' <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
+        '</button>';
+    }).join("");
+    grid.querySelectorAll(".tool-card").forEach(function(card){
+      card.addEventListener("click", function(){ loadTool(card.getAttribute("data-tool")); });
+    });
+  }
+
+  function renderShell(tool){
+    panel.innerHTML =
+      '<div class="panel-head">' +
+        '<span class="tc-icon" id="panelIcon" aria-hidden="true">' + ICONS[tool.id] + '</span>' +
+        '<div><h3 id="panelTitle">' + tool.name + '</h3><p class="tag">' + tool.tagline + '</p></div>' +
+      '</div>' +
+      tool.html +
+      '<div class="result" id="result">' +
+        '<div class="result-main"><span class="lbl" id="resultLabel"></span><strong class="val" id="resultValue"></strong></div>' +
+        '<dl class="result-details" id="resultDetails"></dl>' +
+        '<div class="result-empty" id="resultEmpty" hidden><p id="resultEmptyText"></p></div>' +
+        '<div class="result-custom" id="resultCustom" hidden></div>' +
+        '<div class="result-actions">' +
+          '<button class="btn btn-sm btn-light" id="btnCopy" type="button">Скопировать результат</button>' +
+          '<button class="btn btn-sm btn-outline" id="btnReset" type="button">Сбросить ввод</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  var currentCopy = "";
+  function storeCopy(t){ currentCopy = t; }
+
+  function makeResult(root){
+    var custom = root.querySelector("#resultCustom");
+    var main = root.querySelector(".result-main");
+    var empty = root.querySelector("#resultEmpty");
+    var details = root.querySelector("#resultDetails");
+    var els = {
+      render: function(data){
+        custom.innerHTML = ""; custom.hidden = true;
+        empty.hidden = true;
+        main.style.display = "flex";
+        $("#resultLabel").textContent = data.label;
+        $("#resultValue").textContent = data.value;
+        var dl = details;
+        dl.innerHTML = data.details.map(function(pair){
+          return '<div><dt>' + pair[0] + '</dt><dd>' + pair[1] + '</dd></div>';
+        }).join("");
+        dl.hidden = false;
+        storeCopy(data.copy || data.value);
+      },
+      renderEmpty: function(msg){
+        custom.innerHTML = ""; custom.hidden = true;
+        empty.hidden = false;
+        root.querySelector("#resultEmptyText").textContent = msg;
+        details.hidden = true;
+        main.style.display = "none";
+      },
+      renderCustom: function(data){
+        empty.hidden = true;
+        details.hidden = true;
+        main.style.display = "none";
+        custom.innerHTML = data.html;
+        custom.hidden = false;
+      }
+    };
+    main.style.display = "flex";
+    return { els: els };
+  }
+
+  function loadTool(id){
+    var tool = TOOLS.find(function(t){ return t.id === id; });
+    if(!tool) return;
+    activeId = id;
+    if(countdownTimer){ clearInterval(countdownTimer); countdownTimer = null; }
+    buildGridHighlight(id);
+    renderShell(tool);
+    var result = makeResult(panel);
+    wireResultActions();
+    tool.bind(panel, result);
+    // for countdown, hide the result-actions copy/reset (handled inside bind via renderCustom)
+    if(id === "countdown"){
+      var actions = panel.querySelector(".result-actions");
+      if(actions) actions.style.display = "none";
+    }
+  }
+
+  function buildGridHighlight(id){
+    grid.querySelectorAll(".tool-card").forEach(function(c){
+      var active = c.getAttribute("data-tool") === id;
+      c.classList.toggle("active", active);
+      c.setAttribute("aria-selected", active ? "true" : "false");
+    });
+  }
+
+  function wireResultActions(){
+    var btnCopy = $("#btnCopy");
+    var btnReset = $("#btnReset");
+    btnCopy.addEventListener("click", function(){ if(currentCopy) copyText(currentCopy); });
+    btnReset.addEventListener("click", function(){
+      var form = panel.querySelector("form, .panel-form");
+      if(form){
+        // reset to defaults
+        if(activeId === "loan"){ panel.querySelector("#fSum").value = 2000000; panel.querySelector("#fRate").value = 14; panel.querySelector("#fYears").value = 20; }
+        else if(activeId === "discount"){ panel.querySelector("#fPrice").value = 1000; panel.querySelector("#fPct").value = 25; }
+        else if(activeId === "bmi"){ panel.querySelector("#fHeight").value = 175; panel.querySelector("#fWeight").value = 72; }
+        else if(activeId === "age"){ panel.querySelector("#fBirth").value = "2000-06-15"; }
+        else if(activeId === "fuel"){ panel.querySelector("#fDist").value = 450; panel.querySelector("#fCons").value = 8.5; panel.querySelector("#fPriceL").value = 62; panel.querySelector("#fDays").value = 5; }
+        panel.querySelectorAll("input").forEach(function(el){ el.dispatchEvent(new Event("input",{bubbles:true})); });
+      }
+    });
+  }
+
+  /* ---------- init ---------- */
+  buildGrid();
+  loadTool("loan");
+
+  /* hero demo */
+  var hcPrice = $("#hcPrice"), hcPct = $("#hcPct"), hcOut = $("#hcOut"), hcPriceOut = $("#hcPriceOut"), hcPctOut = $("#hcPctOut");
+  function heroCalc(){
+    var p = parseFloat(hcPrice.value);
+    var pct = parseFloat(hcPct.value);
+    if(!isFinite(p) || p<0){ p = 0; }
+    if(!isFinite(pct) || pct<0) pct = 0;
+    var sale = p * (1 - pct/100);
+    hcOut.textContent = rub0(sale);
+    hcPriceOut.textContent = rub0(p);
+    hcPctOut.textContent = fmtNum(pct,0) + "%";
+  }
+  hcPrice.addEventListener("input", heroCalc);
+  hcPct.addEventListener("input", heroCalc);
+  heroCalc();
+
+  /* date chip */
+  var heroDate = $("#heroDate");
+  function updateDate(){
+    var now = new Date();
+    var str = new Intl.DateTimeFormat("ru-RU",{weekday:"long", day:"numeric", month:"long", year:"numeric"}).format(now);
+    heroDate.textContent = "Сегодня: " + str;
+  }
+  updateDate();
+
+  /* FAQ */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var btn = item.querySelector("button");
+    btn.addEventListener("click", function(){
+      var open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  /* demo offers */
+  document.querySelectorAll("[data-demo-offer]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      toast("Демо-карточка: " + btn.getAttribute("data-demo-offer") + ". Реальная ссылка появится после регистрации в партнёрской программе.");
+    });
+  });
+
+  /* reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    },{ threshold:.12 });
+    revealEls.forEach(function(el){ io.observe(el); });
+    /* страховка: над видимой областью элементы проявляются даже при странном IO */
+    setTimeout(function(){
+      document.querySelectorAll(".reveal:not(.in)").forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.top < window.innerHeight && r.bottom > 0) el.classList.add("in");
+      });
+    }, 250);
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115867234', 'ym');
+
+    ym(115867234, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img data-metrika-watch="115867234" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</body>
+</html>
