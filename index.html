@@ -58,6 +58,9 @@
   .nav-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
   .nav-links a{display:block;text-decoration:none;font-weight:600;font-size:.9rem;padding:8px 12px;border-radius:8px;color:var(--ink-soft)}
   .nav-links a:hover{background:#fff;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+  .nav-cta{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.9rem;color:#fff;background:var(--ink);padding:10px 16px;border-radius:10px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease}
+  .nav-cta:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+  .nav-cta:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   @media (max-width:760px){.nav-links{display:none}}
 
   /* ---------- hero ---------- */
@@ -108,6 +111,31 @@
   .skip-link:focus{top:14px}
   .note{margin:18px auto 0;font-size:.82rem;color:var(--muted);text-align:center;max-width:72ch}
   .noscript-note{display:block;background:#FFF3E6;border:2px solid var(--accent);border-radius:12px;padding:14px 18px;margin:16px auto 0;color:var(--ink);font-weight:600;text-align:center}
+
+  /* ---------- monetization ---------- */
+  .ad-slot{max-width:1140px;margin:26px auto 0;padding:0 20px}
+  .ad-inner{display:flex;align-items:center;gap:14px;justify-content:space-between;background:#fff;border:2px dashed var(--muted);border-radius:12px;padding:14px 18px;min-height:74px}
+  .ad-tag{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--amber);border:1.5px solid var(--ink);padding:3px 10px;border-radius:6px;white-space:nowrap}
+  .ad-body{font-size:.85rem;color:var(--muted);text-align:center;flex:1}
+
+  .money-wrap{background:var(--ink);color:#F4F1E8;border-radius:26px;padding:36px;position:relative;overflow:hidden;border:2.5px solid var(--ink);box-shadow:var(--shadow)}
+  @media (max-width:760px){.money-wrap{padding:24px 18px}}
+  .money-wrap .kicker{color:#FF9A82}
+  .money-wrap h2{color:#fff;font-size:clamp(1.5rem,3.4vw,2.15rem);letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+  .money-wrap .lede{color:#C9D2E6;max-width:60ch;margin:0 0 22px;font-size:1rem;line-height:1.55}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 26px;padding:0;list-style:none;counter-reset:step}
+  @media (max-width:820px){.steps{grid-template-columns:1fr}}
+  .steps li{counter-increment:step;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.16);border-radius:14px;padding:18px}
+  .steps li::before{content:counter(step,decimal-leading-zero);font-family:var(--mono);font-size:.78rem;font-weight:700;color:#FFB199;letter-spacing:.1em;display:block;margin-bottom:6px}
+  .steps b{display:block;color:#fff;font-size:1rem;margin-bottom:4px}
+  .steps p{margin:0;font-size:.84rem;color:#C9D2E6}
+  .offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:820px){.offer-grid{grid-template-columns:1fr}}
+  .offer-card{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+  .offer-card .tag{font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);background:#E6F5F0;border:1.5px solid var(--teal);align-self:flex-start;padding:3px 9px;border-radius:6px}
+  .offer-card h3{margin:0;font-size:1.02rem;letter-spacing:-.01em}
+  .offer-card p{margin:0;font-size:.84rem;color:var(--muted);flex:1}
+  .offer-card .btn{margin-top:6px}
 
   /* ---------- sections ---------- */
   .section{padding:56px 0}
@@ -224,9 +252,13 @@
     <nav aria-label="Основная навигация">
       <ul class="nav-links">
         <li><a href="#tools">Инструменты</a></li>
+        <li><a href="#money">Монетизация</a></li>
         <li><a href="#faq">Вопросы</a></li>
       </ul>
     </nav>
+    <a class="nav-cta" href="#money">Как заработать
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
   </div>
 </header>
 
@@ -243,6 +275,7 @@
           <a class="btn btn-primary" href="#tools">Выбрать инструмент
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
           </a>
+          <a class="btn btn-ghost" href="#money">Как это приносит деньги</a>
         </div>
         <ul class="hero-stats">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 7"/></svg><span class="kpi">6</span> инструментов</li>
@@ -274,6 +307,14 @@
     </div>
   </section>
 
+  <!-- ad slot -->
+  <div class="ad-slot" aria-label="Рекламный блок">
+    <div class="ad-inner">
+      <span class="ad-tag">Реклама</span>
+      <p class="ad-body">Заглушка рекламного блока — здесь будет показываться реклама после подключения вашего аккаунта рекламной сети (РСЯ / AdSense).</p>
+    </div>
+  </div>
+
   <!-- tools -->
   <section class="section" id="tools">
     <div class="container">
@@ -292,6 +333,51 @@
       <p class="note">Результаты — ориентировочные, исключительно для ознакомления. Перед важными решениями сверяйтесь с официальной документацией.</p>
     </div>
   </section>
+
+  <!-- monetization -->
+  <section class="section" id="money" style="padding-top:8px">
+    <div class="container">
+      <div class="money-wrap reveal">
+        <p class="kicker">Монетизация</p>
+        <h2>Как этот сайт сможет приносить деньги</h2>
+        <p class="lede">Сайт сам по себе ничего не зарабатывает — в нём уже есть структурные блоки для рекламы и партнёрских ссылок. Вот как честно это работает:</p>
+        <ol class="steps">
+          <li><b>Трафик</b><p>Инструменты с длинными запросами («ипотека калькулятор», «скидка калькулятор») приносят посетителей через поиск — без обязательной рекламы.</p></li>
+          <li><b>Реклама</b><p>В рекламных блоках (заглушки с надписью «Реклама») после подключения аккаунта рекламной сети (РСЯ / AdSense) показываются объявления — платят за клики и показы.</p></li>
+          <li><b>Партнёрские ссылки</b><p>В партнёрских карточках ниже можно прикрепить ссылки на реальные сервисы — вы получаете вознаграждение за каждый реально оформленный сервис.</p></li>
+        </ol>
+        <div class="offer-grid" aria-label="Примеры партнёрских предложений (демо)">
+          <div class="offer-card">
+            <span class="tag">Демо</span>
+            <h3>Карта с кэшбэком</h3>
+            <p>Пример: сервис карт, где вы получаете вознаграждение за каждое подключение карты с вашей ссылки.</p>
+            <button class="btn btn-primary btn-sm" data-demo-offer="Карта с кэшбэком" type="button">Узнать больше</button>
+          </div>
+          <div class="offer-card">
+            <span class="tag">Демо</span>
+            <h3>Финансовая услуга</h3>
+            <p>Пример: страховые и финансовые сервисы, которым можно оформить партнёрскую ссылку после регистрации.</p>
+            <button class="btn btn-primary btn-sm" data-demo-offer="Финансовая услуга" type="button">Узнать больше</button>
+          </div>
+          <div class="offer-card">
+            <span class="tag">Демо</span>
+            <h3>Подписка на сервис</h3>
+            <p>Пример: подписки на полезные сервисы и софт — наглядно видно, как партнёрка работает на реальном результате.</p>
+            <button class="btn btn-primary btn-sm" data-demo-offer="Подписка" type="button">Узнать больше</button>
+          </div>
+        </div>
+        <p class="lede" style="margin-top:20px;font-size:.82rem;color:#A7B2CE">Все карточки выше — заглушки-демо. Реальные условия, суммы и ссылки вы можете подключить после регистрации в партнёрских программах. Не полагайтесь на какие-либо цифры выплат, которых нет на вашей странице — реклама и партнёрства должны быть честными и понятными.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ad slot -->
+  <div class="ad-slot" aria-label="Рекламный блок">
+    <div class="ad-inner">
+      <span class="ad-tag">Реклама</span>
+      <p class="ad-body">Заглушка рекламного блока — сюда встанет второй баннер после подключения вашего аккаунта рекламной сети.</p>
+    </div>
+  </div>
 
   <!-- FAQ -->
   <section class="section" id="faq">
@@ -318,6 +404,14 @@
         <div class="faq-item">
           <button aria-expanded="false">Можно ли сохранить результат?<span class="chev">+</span></button>
           <div class="faq-body"><p>Результат можно скопировать в буфер кнопкой «Скопировать результат» в панели. Сайт ничего не сохраняет — при перезагрузке все значения сбрасываются.</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">Зачем на сайте блоки рекламы, если ничего не подключено?<span class="chev">+</span></button>
+          <div class="faq-body"><p>Это честные заглушки. Они показывают, где будет стоять реклама после подключения вашего аккаунта рекламной сети (РСЯ / AdSense) или партнёрских ссылок. Самостоятельно ничего не отображают — туда будет ваше оборудование, не чужое.</p></div>
+        </div>
+        <div class="faq-item">
+          <button aria-expanded="false">Как сайт сможет приносить деньги?<span class="chev">+</span></button>
+          <div class="faq-body"><p>Оправданно: трафик → реклама → партнёрства. На старте всё это честные заглушки с демо-карточками — реальные условия, суммы выплат и ссылки появятся после регистрации в рекламных сетях и партнёрских программах. Не полагайтесь на какие-либо цифры выплат, которых нет на странице.</p></div>
         </div>
       </div>
     </div>
@@ -346,6 +440,7 @@
         </div>
         <div>
           <h4>Сайт</h4>
+          <a href="#money">Монетизация</a>
           <a href="#faq">Вопросы</a>
           <a href="#top">Наверх</a>
         </div>
@@ -837,6 +932,13 @@
     });
   });
 
+  /* demo offers */
+  document.querySelectorAll("[data-demo-offer]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      toast("Демо-карточка: " + btn.getAttribute("data-demo-offer") + ". Реальная ссылка появится после регистрации в партнёрской программе.");
+    });
+  });
+
   /* reveal on scroll */
   var revealEls = document.querySelectorAll(".reveal");
   if("IntersectionObserver" in window){
@@ -858,5 +960,18 @@
   }
 })();
 </script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115867234', 'ym');
+
+    ym(115867234, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img data-metrika-watch="115867234" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </body>
 </html>
